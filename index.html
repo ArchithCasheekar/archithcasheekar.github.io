@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Archith Casheekar</title>
+<meta name="description" content="Research on computer architecture, DNN accelerators, and efficient hardware design.">
+<meta property="og:title" content="Archith Casheekar">
+<meta property="og:description" content="Research on computer architecture, DNN accelerators, and efficient hardware design.">
+<meta property="og:type" content="website">
+<!-- Replace this placeholder with the absolute URL of a preview image after deploying the site. -->
+<meta property="og:image" content="https://YOUR-GITHUB-USERNAME.github.io/YOUR-REPOSITORY/preview.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:            #FFFFFF;
+    --bg-soft:       #F6F9FE;
+    --ink:           #14213D;
+    --ink-dim:       #475672;
+    --ink-faint:     #8390A6;
+    --accent:        #FF6B35;
+    --accent-text:   #D4480F;
+    --accent-soft:   #FFF0E8;
+    --accent2:       #12B5A6;
+    --accent2-text:  #0A8277;
+    --accent2-soft:  #E5F8F5;
+    --line:          #E6EBF3;
+    --line-strong:   #CFD8E6;
+    --shadow:        0 1px 2px rgba(20,33,61,.05), 0 6px 18px rgba(20,33,61,.06);
+    --shadow-hover:  0 2px 4px rgba(20,33,61,.06), 0 12px 28px rgba(20,33,61,.10);
+    --radius:        10px;
+    --font-mono: 'IBM Plex Mono', 'SFMono-Regular', Consolas, monospace;
+    --font-sans: 'IBM Plex Sans', -apple-system, 'Segoe UI', sans-serif;
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin:0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  a{ color: inherit; }
+  button{ font: inherit; color: inherit; }
+
+  .wrap{ max-width: 920px; margin: 0 auto; padding: 0 28px; }
+  ::selection{ background: var(--accent); color: #fff; }
+  :focus-visible{ outline: 2px solid var(--accent2); outline-offset: 3px; }
+
+  .tag{
+    display:inline-flex; align-items:center; gap:6px;
+    font-family: var(--font-mono); font-size: 11px; font-weight: 500;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--accent-text);
+    padding: 4px 10px; border-radius: 999px; background: var(--accent-soft);
+  }
+  .tag.teal{ color: var(--accent2-text); background: var(--accent2-soft); }
+
+  .chips{ display:flex; flex-wrap:wrap; gap:6px; margin-top: 12px; }
+  .lchip{
+    --c: var(--accent);
+    display:inline-flex; align-items:center; gap:6px;
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--ink-dim);
+    background: color-mix(in srgb, var(--c) 12%, white);
+    border: 1px solid transparent; border-radius: 999px;
+    padding: 3px 9px 3px 7px; cursor: pointer;
+    transition: border-color .15s ease, background .15s ease;
+  }
+  .lchip::before{ content:""; width:7px; height:7px; border-radius:50%; background: var(--c); }
+  .lchip:hover, .lchip.on{ border-color: var(--c); background: color-mix(in srgb, var(--c) 22%, white); }
+
+  nav{
+    position: sticky; top:0; z-index: 20;
+    background: rgba(255,255,255,0.9); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner{
+    max-width: 920px; margin: 0 auto; padding: 14px 28px;
+    display:flex; align-items:center; justify-content: space-between; gap: 16px;
+  }
+  .nav-mark{
+    font-family: var(--font-mono); font-weight:600; font-size: 13px;
+    letter-spacing: 0.04em; color: var(--ink); text-decoration:none; white-space:nowrap;
+  }
+  .nav-mark span{ color: var(--accent); }
+  .nav-blocks{ display:flex; gap: 4px; flex-wrap: wrap; }
+  .nav-blocks a{
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em;
+    text-transform: uppercase; text-decoration:none; color: var(--ink-dim);
+    border-radius: 999px; padding: 6px 11px; transition: all .15s ease;
+  }
+  .nav-blocks a:hover{ color: var(--ink); background: var(--accent-soft); }
+
+  .hero{
+    position: relative; overflow: hidden;
+    border-bottom: 1px solid var(--line);
+    background:
+      radial-gradient(900px 420px at 88% -10%, rgba(255,107,53,.16), transparent 62%),
+      radial-gradient(700px 420px at 5% 110%, rgba(18,181,166,.14), transparent 62%),
+      radial-gradient(600px 320px at 58% 115%, rgba(139,92,246,.10), transparent 65%),
+      #fff;
+  }
+  #mesh{
+    position:absolute; top:0; right:0; width: 58%; height: 100%;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 55%);
+            mask-image: linear-gradient(to right, transparent 0%, #000 55%);
+    pointer-events:none;
+  }
+  .hero .wrap{ position: relative; z-index: 1; }
+  header{ padding: 76px 0 52px; }
+  .meta-line{
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--ink-faint); margin-bottom: 18px;
+  }
+  .meta-line b{ color: var(--accent2-text); font-weight: 600; }
+  h1{
+    font-family: var(--font-mono); font-weight: 700;
+    font-size: clamp(32px, 5vw, 48px); letter-spacing: -0.01em; margin: 0 0 6px;
+  }
+  .role{ font-size: 17px; color: var(--accent-text); font-weight: 500; margin: 0 0 4px; }
+  .affil{ font-size: 14px; color: var(--ink-faint); margin: 0 0 22px; }
+  .tagline{ max-width: 56ch; font-size: 16px; color: var(--ink-dim); margin: 0 0 22px; }
+
+  .seeking{
+    display:inline-flex; align-items:flex-start; gap: 10px;
+    max-width: 58ch; margin: 0 0 30px;
+    padding: 10px 16px 10px 14px;
+    background: rgba(255,255,255,.85);
+    border: 1px solid var(--accent2); border-radius: 14px;
+    font-size: 13.5px; color: var(--ink); line-height: 1.45;
+    box-shadow: var(--shadow);
+  }
+  .seeking[hidden]{ display:none; }
+  .seeking .pulse{
+    flex-shrink:0; width: 9px; height: 9px; margin-top: 6px; border-radius: 50%;
+    background: var(--accent2); animation: pulse 1.8s ease-out infinite;
+  }
+  .seeking b{ font-weight: 600; }
+  @keyframes pulse{
+    0%{ box-shadow: 0 0 0 0 rgba(18,181,166,.5); }
+    100%{ box-shadow: 0 0 0 7px rgba(18,181,166,0); }
+  }
+
+  .pins{ display:flex; flex-wrap: wrap; gap: 24px; }
+  .pin{ display:flex; flex-direction: column; align-items:center; gap: 8px; text-decoration:none; color: var(--ink-dim); }
+  .pin .pad{
+    width: 44px; height: 44px; display:flex; align-items:center; justify-content:center;
+    border: 1px solid var(--line-strong); border-radius: 50%; background: #fff;
+    box-shadow: var(--shadow); transition: all .18s ease;
+  }
+  .pin svg{ width: 18px; height: 18px; stroke: var(--ink-dim); transition: stroke .18s ease; fill:none; }
+  .pin .label{
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--ink-faint);
+  }
+  .pin:hover .pad{ border-color: var(--accent); background: var(--accent); transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+  .pin:hover svg{ stroke: #fff; }
+  .pin:hover .label{ color: var(--accent-text); }
+
+  section{ padding: 72px 0; scroll-margin-top: 52px; }
+  #news{ background: #fff; padding: 56px 0; }
+  #stack{ background: linear-gradient(180deg, #FFFFFF 0%, #F1F6FF 100%); }
+  #interests{ background: #fff; }
+  #background{
+    background:
+      radial-gradient(700px 320px at 0% 0%, rgba(255,107,53,.07), transparent 70%),
+      var(--bg-soft);
+  }
+  #contact{
+    background:
+      radial-gradient(800px 300px at 50% 100%, rgba(139,92,246,.07), transparent 70%),
+      #fff;
+  }
+
+  .section-head{
+    display:flex; align-items: baseline; justify-content: space-between;
+    gap: 16px; margin-bottom: 30px; flex-wrap: wrap;
+  }
+  .section-title{
+    font-family: var(--font-mono); font-size: 22px; font-weight: 600; margin: 0;
+    display:flex; align-items:center; gap: 12px;
+  }
+  .section-sub{ font-size: 13px; color: var(--ink-faint); font-family: var(--font-mono); }
+
+  .news-list{ display:flex; flex-direction: column; }
+  .news-item{
+    display:grid; grid-template-columns: 112px 1fr; gap: 20px;
+    padding: 14px 0; border-top: 1px solid var(--line);
+  }
+  .news-item:first-child{ border-top: none; padding-top: 0; }
+  .news-date{ font-family: var(--font-mono); font-size: 12.5px; color: var(--accent-text); font-weight: 500; padding-top: 2px; }
+  .news-body{ font-size: 14.5px; color: var(--ink-dim); }
+  .news-body .tag{ margin-right: 8px; font-size: 10px; padding: 2px 8px; vertical-align: 1px; }
+  .news-body a{ color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--accent); }
+  .news-body a:hover{ color: var(--accent-text); }
+  .news-item.more{ display: none; }
+  .news-list.expanded .news-item.more{ display: grid; }
+  .news-toggle{
+    margin-top: 10px; background:none; border:none; padding:0; cursor:pointer;
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em;
+    text-transform: uppercase; color: var(--accent-text); text-decoration: underline;
+  }
+
+  .stack-intro{ max-width: 62ch; color: var(--ink-dim); font-size: 15px; margin: -8px 0 28px; }
+  .stack-grid{ display:grid; grid-template-columns: minmax(0,.82fr) minmax(0,1.38fr); gap: 28px; align-items: start; }
+  .axis{
+    font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--ink-faint); margin: 0 0 10px;
+  }
+  .axis.bottom{ margin: 10px 0 14px; }
+  .stack{ display:flex; flex-direction: column; gap: 10px; }
+  .layer{
+    --c: var(--accent);
+    display:grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items:center;
+    text-align:left; width:100%; padding: 12px 14px;
+    background: #fff; border: 1px solid var(--line); border-left: 5px solid var(--c);
+    border-radius: var(--radius); box-shadow: var(--shadow); cursor:pointer;
+    transition: transform .18s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease;
+  }
+  .layer:hover{ transform: translateX(5px); box-shadow: var(--shadow-hover); }
+  .layer[aria-pressed="true"]{
+    background: color-mix(in srgb, var(--c) 10%, white);
+    border-color: var(--c); transform: translateX(8px); box-shadow: var(--shadow-hover);
+  }
+  .lnum{
+    width: 34px; height: 34px; border-radius: 50%;
+    display:flex; align-items:center; justify-content:center;
+    font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+    background: color-mix(in srgb, var(--c) 22%, white); color: var(--ink);
+  }
+  .lname{ display:block; font-weight: 600; font-size: 14.5px; line-height: 1.3; }
+  .lblurb{ display:block; font-size: 12px; color: var(--ink-dim); margin-top: 2px; line-height: 1.4; }
+  .lcount{
+    font-family: var(--font-mono); font-size: 11px; font-weight: 600; color: var(--ink-dim);
+    background: var(--bg-soft); border-radius: 999px; min-width: 24px; text-align:center; padding: 2px 8px;
+  }
+  .layer.all{ --c: var(--ink); }
+  .layer.all .lnum{ font-size: 13px; }
+
+  .panel{
+    position: sticky; top: 76px; --c: var(--line-strong);
+    max-height: calc(100vh - 96px); overflow-y: auto;
+    background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--c);
+    border-radius: var(--radius); box-shadow: var(--shadow);
+    padding: 22px; min-height: 220px; transition: border-top-color .2s ease;
+  }
+  .panel > h3{ font-family: var(--font-mono); font-size: 17px; margin: 0 0 6px; }
+  .panel > p{ font-size: 13.5px; color: var(--ink-dim); margin: 0 0 18px; }
+  .panel .hint{ color: var(--ink-faint); }
+  .panel .rel{ font-size: 12px; color: var(--ink-faint); margin-top: 6px; }
+  .clear-link{
+    margin-top: 10px; background:none; border:none; padding:0; cursor:pointer;
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em;
+    text-transform: uppercase; color: var(--accent-text); text-decoration: underline;
+  }
+
+  .pj-list{ display:flex; flex-direction: column; gap: 16px; margin-bottom: 14px; }
+  .pj{
+    --c: var(--accent);
+    background: var(--bg-soft); border: 1px solid var(--line); border-left: 4px solid var(--c);
+    border-radius: 8px; padding: 16px 18px;
+    animation: rise .25s ease both;
+  }
+  @keyframes rise{ from{ opacity:0; transform: translateY(6px); } to{ opacity:1; transform:none; } }
+  .pj-name{ font-family: var(--font-mono); font-size: 15px; font-weight: 600; margin: 0 0 6px; line-height: 1.35; }
+  .pj-name a{ text-decoration:none; }
+  .pj-name a:hover{ color: var(--accent-text); }
+  .pj-desc{ font-size: 13.5px; color: var(--ink-dim); margin: 0 0 10px; }
+  .proj-tags{ display:flex; flex-wrap:wrap; gap:6px; }
+  .proj-tags span{
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--accent2-text); background: var(--accent2-soft);
+    border-radius: 999px; padding: 3px 9px;
+  }
+  .pj .chips{ margin-top: 8px; }
+
+  .status{
+    display:inline-flex; align-items:center; gap:6px;
+    margin-left: 8px; vertical-align: 2px;
+    font-family: var(--font-mono); font-size: 9.5px; font-weight: 500;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--ink-dim); background: #fff;
+    border: 1px solid var(--line-strong); border-radius: 999px;
+    padding: 2px 9px 2px 7px;
+  }
+  .status::before{ content:""; width:7px; height:7px; border-radius:50%; background: var(--ink-faint); }
+  .status.completed{ color: #1D5FD1; background: #E8F0FE; border-color: transparent; }
+  .status.completed::before{ background: #3B82F6; }
+  .status.ongoing{ color: var(--accent2-text); background: var(--accent2-soft); border-color: transparent; }
+  .status.ongoing::before{ background: var(--accent2); animation: pulse 1.8s ease-out infinite; }
+  .status.under-submission{ color: #9A5B00; background: #FFF3DC; border-color: transparent; }
+  .status.under-submission::before{ background: #F59E0B; }
+
+  .pubs{ margin-top: 14px; border-top: 1px solid var(--line-strong); }
+  .pubs-label{
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--ink-faint); margin: 12px 0 0;
+  }
+  .nopubs{ margin: 12px 0 0; font-size: 12.5px; color: var(--ink-faint); font-style: italic; }
+  .pub{
+    display:grid; grid-template-columns: 44px 1fr; gap: 12px;
+    padding: 12px 0; border-top: 1px dashed var(--line-strong);
+  }
+  .pubs-label + .pub{ border-top: none; }
+  .pub-year{ font-family: var(--font-mono); font-size: 14px; font-weight: 600; color: var(--accent); }
+  .pub-title{
+    font-size: 14px; font-weight: 600; margin: 0 0 4px; line-height: 1.4;
+    text-decoration: none; color: var(--ink); display: inline-block; border-bottom: 1px solid transparent;
+  }
+  a.pub-title:hover{ color: var(--accent-text); border-bottom-color: var(--accent); }
+  .pub-authors{ font-size: 12px; color: var(--ink-faint); margin: 0 0 6px; }
+  .pub-authors strong{ color: var(--ink); font-weight: 700; }
+  .pub-role{
+    font-size: 12.5px; color: var(--ink-dim); margin: 0 0 6px;
+    padding-left: 10px; border-left: 2px solid var(--c, var(--accent));
+  }
+  .pub-role b{
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--ink-faint); margin-right: 6px; font-weight: 500;
+  }
+  .pub-desc{ font-size: 13px; color: var(--ink-dim); margin: 0 0 8px; }
+  .pub-tags{ display:flex; flex-wrap:wrap; gap:6px; }
+  .pub-tags .tag{ font-size: 10px; padding: 2px 8px; }
+
+  .tile-grid{ display:grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+  .tile{
+    --c: var(--accent);
+    border: 1px solid var(--line); border-top: 3px solid var(--c);
+    border-radius: var(--radius); background: #fff; box-shadow: var(--shadow); padding: 18px;
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  .tile:hover{ transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+  .tile h3{ font-size: 15.5px; margin: 0; font-weight: 600; }
+
+  .tl-grid{ display:grid; grid-template-columns: 1.15fr 1fr; gap: 48px; align-items: start; }
+  .tl-col{ --c: var(--accent); }
+  .tl-col.edu{ --c: var(--accent2); }
+  .tl-label{
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--ink-faint); margin: 0 0 20px;
+  }
+  .tl{
+    list-style: none; margin: 0; padding: 0 0 0 24px;
+    border-left: 2px solid var(--line-strong);
+  }
+  .tl > li{ position: relative; padding: 0 0 28px; }
+  .tl > li:last-child{ padding-bottom: 0; }
+  .tl > li::before{
+    content:""; position:absolute; left: -32px; top: 3px;
+    width: 14px; height: 14px; border-radius: 50%;
+    background: #fff; border: 3px solid var(--c);
+  }
+  .tl-date{ font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .04em; color: var(--accent-text); margin-bottom: 2px; }
+  .tl-col.edu .tl-date{ color: var(--accent2-text); }
+  .tl-title{ font-weight: 600; font-size: 15.5px; line-height: 1.35; }
+  .tl-org{ font-size: 13.5px; color: var(--ink-dim); margin-top: 2px; }
+  .tl-org a{ text-decoration: none; border-bottom: 1px solid var(--c); }
+  .tl-org a:hover{ color: var(--accent-text); }
+  .tl-points{ margin: 8px 0 0; padding-left: 18px; font-size: 13px; color: var(--ink-dim); }
+  .tl-points li{ margin-bottom: 3px; }
+
+  .contact-panel{
+    border-radius: var(--radius);
+    background: linear-gradient(135deg, #FFF0E8 0%, #E5F8F5 100%);
+    border: 1px solid var(--line); padding: 34px;
+    display:flex; flex-wrap: wrap; align-items:center; justify-content: space-between; gap: 24px;
+  }
+  .contact-panel h3{ font-family: var(--font-mono); font-size: 17px; margin: 0; }
+  .btn{
+    font-family: var(--font-mono); font-size: 12.5px; font-weight: 600;
+    letter-spacing: 0.07em; text-transform: uppercase; text-decoration: none;
+    color: var(--ink); background: var(--accent);
+    padding: 12px 22px; border-radius: 999px; white-space: nowrap;
+    display:inline-flex; align-items:center; gap:8px; box-shadow: var(--shadow);
+    transition: transform .15s ease, background .15s ease;
+  }
+  .btn:hover{ background: var(--accent2); transform: translateY(-2px); }
+
+  footer{
+    padding: 28px 0 56px; font-family: var(--font-mono); font-size: 11px;
+    color: var(--ink-faint); background: var(--bg-soft); border-top: 1px solid var(--line);
+  }
+
+  @media (max-width: 860px){
+    .stack-grid{ grid-template-columns: 1fr; }
+    .panel{ position: static; max-height: none; }
+    .tl-grid{ grid-template-columns: 1fr; gap: 40px; }
+    #mesh{ width: 100%; opacity: .5; }
+  }
+  @media (max-width: 640px){
+    .news-item{ grid-template-columns: 1fr; gap: 2px; }
+    .pub{ grid-template-columns: 1fr; gap: 4px; }
+    .contact-panel{ flex-direction: column; align-items:flex-start; }
+    header{ padding-top: 56px; }
+    .lblurb{ display:none; }
+    .nav-mark{ display:none; }
+    .nav-inner{ justify-content: center; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *{ transition:none !important; animation:none !important; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#top" class="nav-mark">Archith Casheekar (he/him)<span>/</span></a>
+    <div class="nav-blocks">
+      <a href="#news" id="nav-news">News</a>
+      <a href="#stack">Research</a>
+      <a href="#interests">Interests</a>
+      <a href="#background">Background</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<div class="hero" id="top">
+  <canvas id="mesh" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <header>
+      <div class="meta-line">RESEARCH FOCUS — <b>COMPUTER ARCHITECTURE</b> · <b>DNN ACCELERATORS</b> · <b>EFFICIENT HARDWARE DESIGN</b></div>
+      <h1 id="name"></h1>
+      <p class="role" id="role"></p>
+      <p class="affil" id="affil"></p>
+      <p class="tagline" id="tagline"></p>
+      <div class="seeking" id="seeking" hidden><span class="pulse"></span><span id="seeking-text"></span></div>
+      <div class="pins" id="pins"></div>
+    </header>
+  </div>
+</div>
+
+<section id="news">
+  <div class="wrap">
+    <div class="section-head">
+      <h3 class="section-title"><span class="tag">01</span>News</h3>
+      <span class="section-sub"></span>
+    </div>
+    <div class="news-list" id="news-list"></div>
+    <button type="button" class="news-toggle" id="news-toggle" hidden></button>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="wrap">
+    <div class="section-head">
+      <h3 class="section-title"><span class="tag">02</span>Research</h3>
+      <span class="section-sub"></span>
+    </div>
+    <p class="stack-intro">My work sits at several levels of the compute stack, from algorithms down to RTL. Pick a layer to see the research projects and papers at that level, or open everything at once.</p>
+    <div class="stack-grid">
+      <div>
+        <p class="axis">▲ Higher level · software</p>
+        <div class="stack" id="stack-list"></div>
+        <p class="axis bottom">▼ Lower level · hardware</p>
+        <div class="stack" id="stack-all"></div>
+      </div>
+      <aside class="panel" id="panel" aria-live="polite"></aside>
+    </div>
+  </div>
+</section>
+
+<section id="interests">
+  <div class="wrap">
+    <div class="section-head">
+      <h3 class="section-title"><span class="tag">03</span>Research Interests</h3>
+      <span class="section-sub"></span>
+    </div>
+    <div class="tile-grid" id="interest-grid"></div>
+  </div>
+</section>
+
+<section id="background">
+  <div class="wrap">
+    <div class="section-head">
+      <h3 class="section-title"><span class="tag">04</span>Experience &amp; Education</h3>
+    </div>
+    <div class="tl-grid">
+      <div class="tl-col exp">
+        <p class="tl-label">Experience</p>
+        <div id="tl-exp"></div>
+      </div>
+      <div class="tl-col edu">
+        <p class="tl-label">Education</p>
+        <div id="tl-edu"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="section-head">
+      <h3 class="section-title"><span class="tag">05</span>Contact</h3>
+      <span class="section-sub"></span>
+    </div>
+    <div class="contact-panel">
+      <div><h3>Want to have a quick chat?</h3></div>
+      <a class="btn" id="schedule-btn" href="#" target="_blank" rel="noopener">Schedule a meeting →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><span id="footer-name"></span></div>
+</footer>
+
+<script>
+const SITE = {
+  name: "Archith Casheekar",
+  nameAliases: [],
+  role: "RA",
+  affiliation: "Dept. of Computer Science and Automation, Indian Institute of Science",
+  tagline: "I design hardware and dataflow architectures that make data-hungry workloads more energy efficient, spanning tiled accelerator scheduling, approximate computing, and cryptographic accelerators.",
+
+  lookingFor: {
+    term: "",
+    focus: "accelerator design automation, mapping and scheduling algorithms"
+  },
+
+  defaultLayer: null,
+
+  links: {
+    linkedin: "https://www.linkedin.com/in/archith-casheekar-45463b1b4/",
+    email:    "mailto:archithc@iisc.ac.in",
+    github:   "https://github.com/ArchithCasheekar",
+    scholar:  "https://scholar.google.com/citations?user=zHrPtucAAAAJ&hl=en",
+    cv:       "CV.pdf",
+    schedule: "https://cal.com/archith-casheekar"
+  },
+
+  news: [
+    { date: "July 2026", tag: "Update", text: "I have received the Institute Gold Medal and Director's Academic Excellence Award for maintaining a CGPA of 10 through my B.E. degree in Birla Institute of Technology and Science, Pilani - Hyderabad :)"},
+    { date: "June 2026", tag: "Update", text: "I have joined the Accelerated Computing and Efficient Systems Lab, IISc as a Project Assistant working on AI accelerator mapping.",
+      link: "https://www.csa.iisc.ac.in/~sancharisen/" },
+    { date: "March 2026", tag: "Publication", text: "UPP-NTT published in IEEE Access.",
+      link: "https://ieeexplore.ieee.org/abstract/document/11458596" },
+    { date: "June 2025", tag: "Update", text: "I have started my undergraduate thesis on Heterogeneous Distribution based Approximate Computing at the Embedded Systems Lab, Ruhr University Bochum.",
+      link: "https://etit.ruhr-uni-bochum.de/en/esys/" },
+    { date: "April 2025", tag: "Publication", text: "Three-stage NTT paper published at VLSI TSA 2025.",
+      link: "https://ieeexplore.ieee.org/abstract/document/11046637" }
+  ],
+
+  experience: [
+    { date: "Jun 2026 – Present",
+      title: "Project Assistant",
+      org: "Accelerated Computing and Efficient Systems Lab, Indian Institute of Science",
+      link: "https://www.csa.iisc.ac.in/~sancharisen/",
+      points: ["Mapping and scheduling of AI workloads onto tiled dataflow accelerators"] },
+    { date: "Jun 2025 – Dec 2025",
+      title: "Undergraduate Thesis Researcher",
+      org: "Embedded Systems Lab, Ruhr University Bochum",
+      link: "https://etit.ruhr-uni-bochum.de/en/esys/",
+      points: ["Thesis on heterogeneous, distribution-based approximate computing"] }
+  ],
+
+  education: [
+    { date: "2022 – 2026",
+      title: "B.E. in Electronics and Communication Engineering",
+      org: "BITS Pilani, Hyderabad Campus",
+      points: ["Institute Gold Medal", "Director's Academic Excellence Award", "100% Merit Scholarship for four years"]
+      }
+  ],
+
+  layers: [
+    { id: "app",   short: "Algorithms",   name: "Applications & Algorithms", color: "#8B5CF6",
+      blurb: "Efficient AI models for real signals." },
+    { id: "map",   short: "Mapping",      name: "Scheduling & Mapping",      color: "#FF6B35",
+      blurb: "Where and when each tile of a tensor computation runs on multi-core dataflow hardware." },
+    { id: "arch",  short: "Architecture", name: "Architecture & Memory",     color: "#F59E0B",
+      blurb: "Compute arrays and in/near-memory designs that move less data." },
+    { id: "arith", short: "Arithmetic",   name: "Approximate Arithmetic",    color: "#12B5A6",
+      blurb: "Trading a little accuracy for large savings in operators." },
+    { id: "rtl",   short: "RTL & Cores",  name: "RTL & Hardware Cores",      color: "#3B82F6",
+      blurb: "Synthesizable blocks: crypto cores and pipelines on FPGA/ASIC." }
+  ],
+
+  interests: [
+    { title: "Scheduling Dataflows for Tiled Accelerators", layers: ["map"] },
+    { title: "H/W Cores for PQC", layers: ["rtl"] },
+    { title: "Approximate & Mixed-Precision Compute", layers: ["arith"] },
+    { title: "In & Near Memory-Computing", layers: ["arch"] },
+    { title: "Accelerator Design for Modern Workloads", layers: ["arch", "map"] },
+    { title: "Efficient AI Algorithms for Biomedical Signal Processing", layers: ["app"] }
+  ],
+
+  projects: [
+    {
+      name: "Scheduling & Mapping for Tiled Dataflow Accelerators",
+      status: "Ongoing",
+      tags: ["Scheduling", "Mapping", "Multi-core"],
+      layers: ["map", "arch"],
+      desc: "Scheduling and mapping of AI workloads onto tiled dataflow multi-core accelerators.",
+      posters: [
+        {
+          year: "2026",
+          title: "Optimizing AI Workload Mappings on Multi-Core Tiled Dataflow Accelerators",
+          authors: "Archith Casheekar, Sanchari Sen",
+          venue: "4th Present and Future Computing Systems Workshop 2026",
+          desc: "Presented a poster on the joint exploration of inter and intra core mappings in multi core tiled dataflow accelerators."
+        
+        }]
+    },
+    {
+      name: "Approximate Operators for Heterogeneous DNN Inference",
+      status: "Under submission",
+      tags: ["Approximate Computing", "DNN Inference"],
+      layers: ["arith"],
+      desc: "Generating approximate multipliers matched to operand distributions and grouping them block-wise across a DNN.",
+      publications: [
+        {
+          year: "2026",
+          title: "AxODist: Operand Distribution-Aware Approximate Operators Generation for Heterogeneous DNN Inference",
+          authors: "Archith Casheekar, Salim Ullah, Siva Satyendra Sahoo, Akash Kumar",
+          venue: "Under Review",
+          desc: "Three stage methodology to obtain heterogeneous block-wise groupings of approximate multipliers for DNN Inference."
+        }
+      ]
+    },
+    {
+      name: "LUT-based Processing-in-Memory",
+      status: "Under submission",
+      tags: ["PnM", "LUT", "DRAM"],
+      layers: ["arch"],
+      desc: "Cutting data movement and energy in LUT-based processing near memory through selective row activation and early exit.",
+      publications: [
+        {
+          year: "2026",
+          title: "RISE-PIM: Row Index Selective Activation and Early-Exit for LUT-based Processing-In-Memory",
+          authors: "Sai Rajat Goparaju, Archith Casheekar, Chetan Kumar Vudadha",
+          venue: "Under Review",
+          desc: "Uses data-selective row activations in LUT based Processing near Memory combined with early exit strategies, providing improvements in throughput and energy consumed when compared with SOTA LUT based Processing near Memory architectures."
+        }
+      ]
+    },
+    {
+      name: "Hardware Accelerators for Post-Quantum Cryptography",
+      status: "Completed",
+      tags: ["PQC", "NTT", "CRYSTALS-Kyber", "FPGA"],
+      layers: ["rtl"],
+      desc: "FPGA architectures for the number-theoretic transform that underpins lattice-based post-quantum cryptography.",
+      publications: [
+        {
+          year: "2026",
+          title: "UPP-NTT: A Unified Parallel Pipelined NTT Accelerator for CRYSTALS-Kyber Post-Quantum Cryptography",
+          authors: "P. Ramyavani, Tanay Reddy, Archith Casheekar, Amit Kumar Panda, G Geetha Kumari, Subhendu Kumar Sahoo",
+          venue: "IEEE Access",
+          link: "https://ieeexplore.ieee.org/abstract/document/11458596",
+          desc: "Proposes a pipelined, DSP free FPGA architecture for the combined 256 point NTT/INTT kernels."
+        },
+        {
+          year: "2025",
+          title: "Accelerating Polynomial Multiplication Using a Three-Stage NTT with Radix-2 Butterfly Unit",
+          authors: "P. Ramyavani, Archith Casheekar, Tanay Reddy, Amit Kumar Panda, G Geetha Kumari, Subhendu Kumar Sahoo",
+          venue: "VLSI TSA 2025",
+          link: "https://ieeexplore.ieee.org/abstract/document/11046637",
+          desc: "Compares modular reduction techniques on FPGAs with a 3 stage NTT kernel accelerator."
+        }
+      ]
+    },
+    {
+      name: "Efficient AI for Biomedical Signals: ALS Detection",
+      status: "Completed",
+      tags: ["EMG", "CNN", "Biomedical"],
+      layers: ["app"],
+      desc: "Time-frequency representations and CNNs for detecting ALS from EMG sensor data in an IoT setting.",
+      publications: [
+        {
+          year: "2026",
+          title: "An IoT-enabled Time Frequency Domain Deep Representation Learning method for Detection of ALS using EMG Sensor Data",
+          authors: "Archith Casheekar, Amlan Deep Mohapatra, Amit Kumar Panda, Rajesh Kumar Tripathy",
+          venue: "Indicon 2026",
+          desc: "Utilizes time frequency domain transforms and CNNs in detecting ALS based on EMG signals."
+        }
+      ]
+    }
+  ]
+};
+
+const ICONS = {
+  linkedin: `<svg viewBox="0 0 24 24" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="8" y1="11" x2="8" y2="16"/><line x1="8" y1="8" x2="8" y2="8"/><path d="M12 16v-3a2 2 0 0 1 4 0v3"/><line x1="12" y1="11" x2="12" y2="16"/></svg>`,
+  email: `<svg viewBox="0 0 24 24" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>`,
+  github: `<svg viewBox="0 0 24 24" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>`,
+  scholar: `<svg viewBox="0 0 24 24" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 4 2 10l10 6 10-6Z"/><path d="M6 12.5V17c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/></svg>`,
+  cv: `<svg viewBox="0 0 24 24" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>`,
+  schedule: `<svg viewBox="0 0 24 24" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="m9 16 2 2 4-4"/></svg>`
+};
+const PIN_LABELS = { linkedin:"LinkedIn", email:"Email", github:"GitHub", scholar:"Scholar", cv:"CV", schedule:"Meet" };
+
+function el(html){
+  const t = document.createElement('template');
+  t.innerHTML = html.trim();
+  return t.content.firstChild;
+}
+const $ = id => document.getElementById(id);
+const LAYER = Object.fromEntries(SITE.layers.map(l => [l.id, l]));
+const chipsHtml = (ids, onId) => `<div class="chips">${ids.map(id =>
+  `<button type="button" class="lchip${id === onId ? ' on' : ''}" data-layer="${id}" style="--c:${LAYER[id].color}" title="Show ${LAYER[id].name}">${LAYER[id].short}</button>`
+).join('')}</div>`;
+
+$('name').textContent = SITE.name;
+$('role').textContent = SITE.role;
+$('affil').textContent = SITE.affiliation;
+$('tagline').textContent = SITE.tagline;
+$('footer-name').textContent = SITE.name;
+document.title = "Archith Casheekar";
+
+if (SITE.lookingFor){
+  const t = SITE.lookingFor.term ? ` starting ${SITE.lookingFor.term}` : '';
+  $('seeking-text').innerHTML = `<b>Applying for PhD programs${t}.</b> Interested in ${SITE.lookingFor.focus}.`;
+  $('seeking').hidden = false;
+}
+
+Object.entries(SITE.links).forEach(([key, url]) => {
+  if(!url) return;
+  const target = key === 'email' ? '_self' : '_blank';
+  $('pins').appendChild(el(`
+    <a class="pin" href="${url}" target="${target}" rel="noopener">
+      <span class="pad">${ICONS[key] || ''}</span>
+      <span class="label">${PIN_LABELS[key] || key}</span>
+    </a>`));
+});
+if (SITE.links.schedule) $('schedule-btn').href = SITE.links.schedule;
+
+(function(){
+  const VISIBLE = 5;
+  const list = $('news-list');
+  if (!SITE.news.length){ $('news').style.display = 'none'; $('nav-news').style.display = 'none'; return; }
+  SITE.news.forEach((n, i) => {
+    const text = n.link
+      ? `<a href="${n.link}" target="_blank" rel="noopener">${n.text}</a>`
+      : n.text;
+    list.appendChild(el(`
+      <div class="news-item${i >= VISIBLE ? ' more' : ''}">
+        <div class="news-date">${n.date}</div>
+        <div class="news-body">${n.tag ? `<span class="tag teal">${n.tag}</span>` : ''}${text}</div>
+      </div>`));
+  });
+  const extra = SITE.news.length - VISIBLE;
+  const btn = $('news-toggle');
+  if (extra > 0){
+    btn.hidden = false;
+    btn.textContent = `Show ${extra} older update${extra === 1 ? '' : 's'}`;
+    btn.addEventListener('click', () => {
+      const open = list.classList.toggle('expanded');
+      btn.textContent = open ? 'Show fewer' : `Show ${extra} older update${extra === 1 ? '' : 's'}`;
+    });
+  }
+})();
+
+SITE.interests.forEach(item => {
+  $('interest-grid').appendChild(el(`
+    <div class="tile" style="--c:${LAYER[item.layers[0]].color}">
+      <h3>${item.title}</h3>
+      ${chipsHtml(item.layers)}
+    </div>`));
+});
+
+function timeline(items){
+  return `<ul class="tl">${items.map(it => `
+    <li>
+      ${it.date ? `<div class="tl-date">${it.date}</div>` : ''}
+      <div class="tl-title">${it.title}</div>
+      <div class="tl-org">${it.link ? `<a href="${it.link}" target="_blank" rel="noopener">${it.org}</a>` : it.org}</div>
+      ${it.points && it.points.length ? `<ul class="tl-points">${it.points.map(p => `<li>${p}</li>`).join('')}</ul>` : ''}
+    </li>`).join('')}</ul>`;
+}
+$('tl-exp').innerHTML = timeline(SITE.experience);
+$('tl-edu').innerHTML = timeline(SITE.education);
+
+const NAMES = [SITE.name, ...(SITE.nameAliases || [])];
+function boldMe(authors){
+  let out = authors;
+  NAMES.forEach(n => { out = out.split(n).join(`<strong>${n}</strong>`); });
+  return out;
+}
+const isFirstAuthor = p => !!p.authors && NAMES.some(n => p.authors.trim().startsWith(n));
+
+function workHtml(p, isPoster){
+  const title = p.link
+    ? `<a class="pub-title" href="${p.link}" target="_blank" rel="noopener">${p.title}</a>`
+    : `<span class="pub-title">${p.title}</span>`;
+  const tags = isPoster
+    ? `<span class="tag">Poster</span>${p.venue ? `<span class="tag teal">${p.venue}</span>` : ''}`
+    : `<span class="tag teal">${p.venue}</span>${isFirstAuthor(p) ? `<span class="tag">First author</span>` : ''}`;
+  return `
+    <div class="pub">
+      <div class="pub-year">${p.year}</div>
+      <div>
+        ${title}
+        ${p.authors ? `<p class="pub-authors">${boldMe(p.authors)}</p>` : ''}
+        ${p.role ? `<p class="pub-role"><b>My role</b>${p.role}</p>` : ''}
+        ${p.desc ? `<p class="pub-desc">${p.desc}</p>` : ''}
+        <div class="pub-tags">${tags}</div>
+      </div>
+    </div>`;
+}
+
+function workBlock(label, items, isPoster){
+  return items && items.length
+    ? `<div class="pubs"><div class="pubs-label">${label} · ${items.length}</div>${items.map(x => workHtml(x, isPoster)).join('')}</div>`
+    : '';
+}
+
+function projHtml(p, onId){
+  const name = p.link ? `<a href="${p.link}" target="_blank" rel="noopener">${p.name}</a>` : p.name;
+  const statusClass = p.status ? p.status.toLowerCase().replace(/\s+/g, '-') : '';
+  const status = p.status ? `<span class="status ${statusClass}">${p.status}</span>` : '';
+  const works = workBlock('Publications', p.publications, false) + workBlock('Posters', p.posters, true);
+  return `
+    <article class="pj" style="--c:${LAYER[p.layers[0]].color}">
+      <h4 class="pj-name">${name}${status}</h4>
+      <p class="pj-desc">${p.desc}</p>
+      <div class="proj-tags">${p.tags.map(t => `<span>${t}</span>`).join('')}</div>
+      ${chipsHtml(p.layers, onId)}
+      ${works || `<p class="nopubs">No publications yet.</p>`}
+    </article>`;
+}
+
+const projectsFor = id => SITE.projects.filter(p => id === 'all' || p.layers.includes(id));
+
+SITE.layers.forEach((l, i) => {
+  $('stack-list').appendChild(el(`
+    <button type="button" class="layer" data-layer="${l.id}" aria-pressed="false" style="--c:${l.color}">
+      <span class="lnum">L${SITE.layers.length - i}</span>
+      <span><span class="lname">${l.name}</span><span class="lblurb">${l.blurb}</span></span>
+      <span class="lcount" title="projects">${projectsFor(l.id).length}</span>
+    </button>`));
+});
+$('stack-all').appendChild(el(`
+  <button type="button" class="layer all" data-layer="all" aria-pressed="false">
+    <span class="lnum">All</span>
+    <span><span class="lname">All research</span><span class="lblurb">Every project and paper, in one list.</span></span>
+    <span class="lcount" title="projects">${SITE.projects.length}</span>
+  </button>`));
+
+let active = null;
+const panel = $('panel');
+
+function renderPanel(){
+  if (!active){
+    panel.style.setProperty('--c', 'var(--line-strong)');
+    panel.innerHTML = `
+      <h3>Pick a layer</h3>
+      <p class="hint">Select a level of the stack on the left to see the research projects and papers that live there.</p>
+      <button type="button" class="clear-link" data-layer="all">Show all research</button>`;
+    return;
+  }
+  const isAll = active === 'all';
+  const l = isAll
+    ? { name: 'All research', blurb: 'Every project and the papers that came out of it.', color: '#14213D' }
+    : LAYER[active];
+  const rel = isAll ? [] : SITE.interests.filter(x => x.layers.includes(active)).map(x => x.title);
+  panel.style.setProperty('--c', l.color);
+  panel.innerHTML = `
+    <h3>${l.name}</h3>
+    <p>${l.blurb}</p>
+    <div class="pj-list">${projectsFor(active).map(p => projHtml(p, active)).join('')}</div>
+    ${rel.length ? `<div class="rel">Related interests: ${rel.join(' · ')}</div>` : ''}
+    <button type="button" class="clear-link" data-clear>Close</button>`;
+  panel.scrollTop = 0;
+}
+
+function setLayer(id){
+  active = id;
+  document.querySelectorAll('.layer').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.layer === id)));
+  document.querySelectorAll('#interest-grid .lchip').forEach(c => c.classList.toggle('on', c.dataset.layer === id));
+  renderPanel();
+}
+
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-clear]')) return setLayer(null);
+  const b = e.target.closest('[data-layer]');
+  if (!b) return;
+  const id = b.dataset.layer;
+  const fromInterests = !!b.closest('#interest-grid');
+  const fromPanelChip = b.classList.contains('lchip') && !fromInterests;
+  setLayer(active === id && !fromInterests && !fromPanelChip ? null : id);
+  if (fromInterests) $('stack').scrollIntoView({ behavior: 'smooth' });
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && active) setLayer(null); });
+setLayer(SITE.defaultLayer || null);
+
+(function(){
+  const cv = $('mesh'); if (!cv) return;
+  const ctx = cv.getContext('2d');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const T = 44, G = 16, S = T + G;
+  const colors = ['#FF6B35', '#12B5A6', '#8B5CF6', '#3B82F6'];
+  let W, H, cols, rows, heat, packets = [], last = 0, visible = true, running = false;
+  const rand = n => Math.floor(Math.random() * n);
+
+  function resize(){
+    const r = cv.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = r.width; H = r.height;
+    cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cols = Math.ceil(W / S) + 1; rows = Math.ceil(H / S) + 1;
+    heat = new Float32Array(cols * rows);
+    packets = [];
+    draw();
+  }
+  function spawn(){
+    const c0 = rand(cols), r0 = rand(rows), c1 = rand(cols), r1 = rand(rows);
+    if (c0 === c1 && r0 === r1) return;
+    const path = [[c0, r0]]; let c = c0, r = r0;
+    while (c !== c1){ c += Math.sign(c1 - c); path.push([c, r]); }
+    while (r !== r1){ r += Math.sign(r1 - r); path.push([c, r]); }
+    packets.push({ path, p: 0, color: colors[rand(colors.length)] });
+  }
+  const cx = c => c * S + T / 2 + 6;
+  const cy = r => r * S + T / 2 + 6;
+
+  function step(dt){
+    if (packets.length < 7 && Math.random() < dt * 2.5) spawn();
+    for (const k of packets){
+      k.p += dt * 3.2;
+      const i = Math.min(Math.floor(k.p), k.path.length - 1);
+      const [c, r] = k.path[i];
+      heat[r * cols + c] = 1;
+    }
+    packets = packets.filter(k => k.p < k.path.length - 1);
+    const decay = Math.exp(-dt * 1.4);
+    for (let i = 0; i < heat.length; i++) heat[i] *= decay;
+  }
+  function draw(){
+    ctx.clearRect(0, 0, W, H);
+    ctx.strokeStyle = 'rgba(160,176,200,.35)'; ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++){
+      if (c + 1 < cols){ ctx.moveTo(cx(c), cy(r)); ctx.lineTo(cx(c + 1), cy(r)); }
+      if (r + 1 < rows){ ctx.moveTo(cx(c), cy(r)); ctx.lineTo(cx(c), cy(r + 1)); }
+    }
+    ctx.stroke();
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++){
+      const h = heat ? heat[r * cols + c] : 0;
+      const x = c * S + 6, y = r * S + 6;
+      ctx.beginPath();
+      ctx.roundRect ? ctx.roundRect(x, y, T, T, 8) : ctx.rect(x, y, T, T);
+      ctx.fillStyle = '#fff'; ctx.fill();
+      if (h > 0.02){ ctx.fillStyle = `rgba(255,107,53,${h * 0.22})`; ctx.fill(); }
+      ctx.strokeStyle = h > 0.02 ? `rgba(255,107,53,${0.25 + h * 0.5})` : 'rgba(180,192,212,.7)';
+      ctx.stroke();
+      ctx.fillStyle = h > 0.02 ? `rgba(255,107,53,${0.3 + h * 0.4})` : 'rgba(180,192,212,.55)';
+      for (let a = 0; a < 2; a++) for (let b = 0; b < 2; b++)
+        ctx.fillRect(x + 11 + a * 14, y + 11 + b * 14, 8, 8);
+    }
+    for (const k of packets){
+      const i = Math.min(Math.floor(k.p), k.path.length - 2), f = k.p - i;
+      const [c0, r0] = k.path[i], [c1, r1] = k.path[i + 1];
+      const x = cx(c0) + (cx(c1) - cx(c0)) * f, y = cy(r0) + (cy(r1) - cy(r0)) * f;
+      ctx.strokeStyle = k.color; ctx.globalAlpha = .45; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(cx(c0), cy(r0)); ctx.lineTo(x, y); ctx.stroke();
+      ctx.globalAlpha = 1; ctx.fillStyle = k.color;
+      ctx.beginPath(); ctx.arc(x, y, 4.5, 0, Math.PI * 2); ctx.fill();
+      ctx.lineWidth = 1;
+    }
+  }
+  function loop(ts){
+    if (!visible || document.hidden){ running = false; return; }
+    const dt = Math.min((ts - last) / 1000 || 0.016, 0.05); last = ts;
+    step(dt); draw();
+    requestAnimationFrame(loop);
+  }
+  function start(){ if (!running && !reduce){ running = true; last = performance.now(); requestAnimationFrame(loop); } }
+
+  new ResizeObserver(resize).observe(cv);
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) start(); }).observe(cv);
+  document.addEventListener('visibilitychange', start);
+  resize(); start();
+})();
+</script>
+</body>
+</html>
